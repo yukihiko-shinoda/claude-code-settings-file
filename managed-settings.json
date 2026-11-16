@@ -43,8 +43,6 @@
         "~/.config/op/",
         "~/.aws/",
         "/run/secrets/",
-        "**/.env",
-        "**/.env.*",
         "~/.ssh/",
         "~/datasets"
       ],
@@ -53,8 +51,6 @@
         "~/.aws/",
         "~/.config/gh/",
         "/run/secrets/",
-        "**/.env",
-        "**/.env.*",
         "~/.ssh/",
         "~/datasets"
       ]

@@ -15,6 +15,7 @@ This `managed-settings.json` is a ready-made baseline that applies the following
 
 - The sandbox is required. Claude Code fails instead of running without it, and the unsandboxed retry escape hatch is off.
 - Secret paths are denied twice: in `permissions` for Claude's built-in Read, Edit, and Write tools, and in `sandbox.filesystem` for shell commands.
+  - `.env` files are the exception: they are denied only in `permissions`, so shell commands can read them (see the [Quickstart](#quickstart))
 - The GitHub token in `~/.config/gh/hosts.yml` is masked, so the GitHub CLI works without exposing the token to sandboxed commands.
 - Risky but necessary operations, such as `git push` and `rm`, ask for confirmation instead of being denied.
   - Currently, `git push` is not supported by Claude Code inside the sandbox (see below)
@@ -24,6 +25,8 @@ Every non-obvious entry in [managed-settings.yaml](managed-settings.yaml) carrie
 ## Quickstart
 
 The settings assume that Claude Code runs inside a Docker container and that the sandbox is available. On Linux and WSL2, the sandbox needs the packages listed in the [sandboxing documentation](https://code.claude.com/docs/en/sandboxing).
+
+Remove secrets from every `.env` file in the workspace beforehand, and keep them in Docker secrets or another denied path instead. Sandboxed shell commands can read `.env` files, because `sandbox.filesystem` does not list `**/.env` or `**/.env.*`. A `**` pattern there makes every Bash command slow when the container bind-mounts a directory with many files. The `Read(**/.env)` rules in `permissions` still block Claude's built-in Read, Edit, and Write tools.
 
 Run the following all steps:
 

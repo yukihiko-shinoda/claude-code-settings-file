@@ -149,9 +149,11 @@ sandbox:
       # - "~/.config/gh/"
       # Docker secrets default location
       - "/run/secrets/"
-      # Environment variables
-      - "**/.env"
-      - "**/.env.*"
+      # We don't specify ** since that makes Claude Code too slow to execute Bash tool
+      # in case when use Docker volume bind mount and mount many files.
+      # User needs to clear secrets from all .env files in advance.
+      # - "**/.env"
+      # - "**/.env.*"
       # Private keys
       - "~/.ssh/"
       # Datasets for analysis
@@ -165,9 +167,11 @@ sandbox:
       - "~/.config/gh/"
       # Docker secrets default location
       - "/run/secrets/"
-      # Environment variables
-      - "**/.env"
-      - "**/.env.*"
+      # We don't specify ** since that makes Claude Code too slow to execute Bash tool
+      # in case when use Docker volume bind mount and mount many files.
+      # User needs to clear secrets from all .env files in advance.
+      # - "**/.env"
+      # - "**/.env.*"
       # Private keys
       - "~/.ssh/"
       # Datasets for analysis
